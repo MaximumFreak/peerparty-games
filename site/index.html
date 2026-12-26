@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PeerParty — Compatible P2P Games &amp; Live Public Sessions</title>
+  <meta name="description" content="Searchable compatibility list of peer-to-peer multiplayer PC games for PeerParty, with co-op modes, player counts, Steam reviews, SDKs, and live Public Sessions player counts." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="hero">
+    <div class="container hero-inner">
+      <div class="hero-top">
+        <a class="brand" href="https://github.com/MaximumFreak/PeerParty" target="_blank" rel="noopener">
+          <span class="brand-dot"></span>
+          <span>PeerParty</span>
+        </a>
+        <div class="hero-actions">
+          <a class="btn btn-ghost" href="https://github.com/MaximumFreak/PeerParty/releases/latest" target="_blank" rel="noopener">Download PeerParty</a>
+          <a class="btn btn-primary" href="https://github.com/MaximumFreak/peerparty-games/issues/new?template=compatibility-report.yml" target="_blank" rel="noopener">+ Submit Report</a>
+        </div>
+      </div>
+
+      <h1>Compatible P2P Games</h1>
+      <p class="subtitle">
+        Find peer-to-peer PC games that work with <strong>PeerParty</strong> for split-screen, LAN, room codes, and serverless Public Sessions.
+      </p>
+
+      <div class="stats-bar" id="statsBar">
+        <div class="stat-pill"><strong id="statCompatible">—</strong><span>Compatible / Likely</span></div>
+        <div class="stat-pill"><strong id="statVerified">—</strong><span>Community Verified</span></div>
+        <div class="stat-pill"><strong id="statIncompatible">—</strong><span>Incompatible / AC</span></div>
+        <div class="stat-pill stat-live" id="statLivePill" title="Live peers announcing on PeerParty Public Sessions via read-only BitTorrent DHT">
+          <span class="pulse-dot"></span>
+          <strong id="statLive">—</strong>
+          <span id="statLiveLabel">Public Sessions online</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="controls" aria-label="Search and filter games">
+      <div class="search-row">
+        <div class="search-wrap">
+          <input id="searchInput" type="search" placeholder="Search games, Steam AppID, SDK (Steamworks, EOS, Photon)..." autocomplete="off" />
+        </div>
+        <select id="sortSelect" aria-label="Sort games">
+          <option value="popular">Sort: Most Popular</option>
+          <option value="live">Sort: Playing Now</option>
+          <option value="score">Sort: Highest Rated</option>
+          <option value="players">Sort: Max Players</option>
+          <option value="newest">Sort: Newest</option>
+          <option value="title">Sort: A – Z</option>
+        </select>
+      </div>
+
+      <div class="tabs-row" id="statusTabs" role="tablist">
+        <button class="tab active" data-status="compatible">Compatible &amp; Likely</button>
+        <button class="tab" data-status="verified">Verified</button>
+        <button class="tab" data-status="likely">Likely P2P</button>
+        <button class="tab" data-status="unverified">Unverified</button>
+        <button class="tab" data-status="incompatible">Incompatible</button>
+        <button class="tab" data-status="all">All Games</button>
+      </div>
+
+      <div class="filters-row">
+        <div class="chip-group" id="modeChips">
+          <button class="chip" data-mode="Campaign Co-op">Campaign Co-op</button>
+          <button class="chip" data-mode="Online Co-op">Online Co-op</button>
+          <button class="chip" data-mode="Online PvP">Online PvP</button>
+          <button class="chip" data-mode="LAN">LAN</button>
+          <button class="chip" data-mode="Native Split-Screen">Native Split-Screen</button>
+          <button class="chip chip-live" id="liveOnlyBtn">● Playing Now</button>
+        </div>
+        <div class="select-group">
+          <select id="sdkSelect" aria-label="Filter by SDK">
+            <option value="">All SDKs</option>
+          </select>
+          <select id="scoreSelect" aria-label="Minimum Steam review score">
+            <option value="0">Any Review Score</option>
+            <option value="70">70%+ Mostly Positive</option>
+            <option value="80">80%+ Very Positive</option>
+            <option value="90">90%+ Overwhelmingly Positive</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="results-meta">
+        <span id="resultCount">Loading catalog...</span>
+        <span id="updatedMeta"></span>
+      </div>
+    </section>
+
+    <section class="grid" id="gamesGrid" aria-live="polite"></section>
+
+    <div class="load-more-wrap" id="loadMoreWrap" hidden>
+      <button class="btn btn-ghost" id="loadMoreBtn">Load more games</button>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>
+        Data automatically combined from <strong>Steam</strong>, <strong>PCGamingWiki</strong>, <strong>AreWeAntiCheatYet</strong>, and community reports.
+        Live Public Sessions counts are queried read-only from the public <strong>BitTorrent DHT</strong> — zero PeerParty servers, zero telemetry.
+      </p>
+      <p class="footer-links">
+        <a href="https://github.com/MaximumFreak/PeerParty" target="_blank" rel="noopener">PeerParty on GitHub</a> ·
+        <a href="https://github.com/MaximumFreak/peerparty-games" target="_blank" rel="noopener">Catalog Repo</a> ·
+        <a href="data/games.json" target="_blank" rel="noopener">Raw JSON</a>
+      </p>
+    </div>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

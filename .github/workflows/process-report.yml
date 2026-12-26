@@ -1,0 +1,45 @@
+name: Process Community Compatibility Report
+
+on:
+  issues:
+    types: [opened, labeled]
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  ingest:
+    if: >-
+      (github.event.action == 'labeled' && github.event.label.name == 'approved') ||
+      (github.event.action == 'opened' && github.event.issue.user.login == 'MaximumFreak' && contains(github.event.issue.labels.*.name, 'compatibility-report'))
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Parse issue form
+        env:
+          ISSUE_BODY: ${{ github.event.issue.body }}
+          ISSUE_AUTHOR: ${{ github.event.issue.user.login }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+        run: python3 scripts/process_report.py
+      - name: Rebuild catalog with new report
+        run: python3 scripts/build_catalog.py --pcgw-batches 5 --exe-fetch 10
+      - name: Commit report and updated catalog
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/reports/ data/games.json data/pcgw_cache.json data/exe_cache.json README.md
+          if ! git diff --cached --quiet; then
+            git commit -m "data(report): ingest compatibility report #${{ github.event.issue.number }}"
+            git push
+          fi
+      - name: Comment and close issue
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh issue comment "${{ github.event.issue.number }}" --repo "${{ github.repository }}" \
+            --body "Thanks! This compatibility report has been merged into the catalog and will appear on the [live compatibility site](https://maximumfreak.github.io/peerparty-games/) shortly."
+          gh issue close "${{ github.event.issue.number }}" --repo "${{ github.repository }}" --reason completed

@@ -1,0 +1,77 @@
+name: Game Compatibility Report
+description: Report or update how a game works on the PeerParty network (split-screen, LAN, room code, or Public Sessions).
+title: "[Report] "
+labels: ["compatibility-report"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping keep the PeerParty compatibility list accurate!
+        Approved reports automatically update the [live compatibility site](https://maximumfreak.github.io/peerparty-games/).
+
+  - type: input
+    id: title
+    attributes:
+      label: Game Title
+      placeholder: e.g. Valheim
+    validations:
+      required: true
+
+  - type: input
+    id: appid
+    attributes:
+      label: Steam AppID
+      description: The number in the game's Steam store URL (e.g. `892970` from `store.steampowered.com/app/892970/`).
+      placeholder: "892970"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: status
+    attributes:
+      label: Compatibility Status
+      options:
+        - Works (out of the box)
+        - Works with tweaks
+        - Broken / Incompatible
+        - Incompatible (Anti-Cheat)
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: modes
+    attributes:
+      label: Tested Modes
+      options:
+        - label: Campaign Co-op
+        - label: Online Co-op
+        - label: Online PvP
+        - label: Split-Screen (PeerParty)
+        - label: LAN
+        - label: Public Sessions
+
+  - type: input
+    id: players
+    attributes:
+      label: Max Players Tested (optional)
+      placeholder: e.g. 4
+
+  - type: input
+    id: exe
+    attributes:
+      label: Executable Name (optional)
+      description: Helps the live Public Sessions player tracker match the game's real shipping `.exe` (e.g. `valheim.exe` or `FSD-Win64-Shipping.exe`).
+      placeholder: valheim.exe
+
+  - type: input
+    id: version
+    attributes:
+      label: PeerParty Version
+      placeholder: e.g. v1.6.0 or nightly
+
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes / Tweaks (optional)
+      description: Any helpful tips (e.g. "Host via Steam lobby, invite from PeerParty overlay", or which layer to skip).
+      placeholder: Works great in 4-player split screen and over room codes!
