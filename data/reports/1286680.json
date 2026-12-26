@@ -1,0 +1,20 @@
+{
+  "appid": 1286680,
+  "title": "Tiny Tina's Wonderlands",
+  "status": "verified",
+  "modes": [
+    "Online Co-op",
+    "Campaign Co-op",
+    "LAN"
+  ],
+  "sdks": [
+    "SHiFT"
+  ],
+  "exe_stems": [
+    "wonderlands"
+  ],
+  "notes": "Verified working (split-screen & co-op).",
+  "report_count": 1,
+  "verified_by": "MaximumFreak",
+  "verified_at": "2026-12-26"
+}

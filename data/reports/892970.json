@@ -1,0 +1,18 @@
+{
+  "appid": 892970,
+  "title": "Valheim",
+  "status": "verified",
+  "modes": [
+    "Online Co-op"
+  ],
+  "sdks": [
+    "Steamworks"
+  ],
+  "exe_stems": [
+    "valheim"
+  ],
+  "notes": "Verified working (player-hosted & dedicated server browser, password & IP joins).",
+  "report_count": 1,
+  "verified_by": "MaximumFreak",
+  "verified_at": "2026-12-26"
+}

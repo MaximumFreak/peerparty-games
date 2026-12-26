@@ -1,0 +1,21 @@
+{
+  "appid": 476600,
+  "title": "Call of Duty: WWII",
+  "status": "verified",
+  "modes": [
+    "Online Co-op",
+    "Online PvP",
+    "LAN"
+  ],
+  "sdks": [
+    "Demonware"
+  ],
+  "exe_stems": [
+    "s2_mp64_ship",
+    "s2_sp64_ship"
+  ],
+  "notes": "Verified working.",
+  "report_count": 1,
+  "verified_by": "MaximumFreak",
+  "verified_at": "2026-12-26"
+}

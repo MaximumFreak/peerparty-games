@@ -1,0 +1,16 @@
+{
+  "appid": 3226450,
+  "title": "iRacing Arcade",
+  "status": "incompatible",
+  "modes": [
+    "Online PvP"
+  ],
+  "sdks": [],
+  "exe_stems": [
+    "iracing-arcade"
+  ],
+  "notes": "Confirmed not P2P \u2014 requires official servers.",
+  "report_count": 1,
+  "verified_by": "MaximumFreak",
+  "verified_at": "2026-12-26"
+}

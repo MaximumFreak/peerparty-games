@@ -1,0 +1,18 @@
+{
+  "appid": 1880620,
+  "title": "Once Upon a Katamari",
+  "status": "verified",
+  "modes": [
+    "Online PvP"
+  ],
+  "sdks": [
+    "PlayFab"
+  ],
+  "exe_stems": [
+    "onceuponakatamari"
+  ],
+  "notes": "Verified working (PlayFab Lobby & Matchmaking; multiplayer unlocks after initial progress).",
+  "report_count": 1,
+  "verified_by": "MaximumFreak",
+  "verified_at": "2026-12-26"
+}

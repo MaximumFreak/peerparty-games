@@ -1,0 +1,16 @@
+{
+  "appid": 4412320,
+  "title": "Dumb Ways to Build",
+  "status": "verified",
+  "modes": [
+    "Online Co-op"
+  ],
+  "sdks": [],
+  "exe_stems": [
+    "dumb ways to build"
+  ],
+  "notes": "Verified working (split-screen & co-op).",
+  "report_count": 1,
+  "verified_by": "MaximumFreak",
+  "verified_at": "2026-12-26"
+}

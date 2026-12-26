@@ -1,0 +1,18 @@
+{
+  "appid": 1621690,
+  "title": "Core Keeper",
+  "status": "verified",
+  "modes": [
+    "Online Co-op"
+  ],
+  "sdks": [
+    "GOG Galaxy"
+  ],
+  "exe_stems": [
+    "corekeeper"
+  ],
+  "notes": "Verified working (host & join by Game ID, split-screen tested).",
+  "report_count": 1,
+  "verified_by": "MaximumFreak",
+  "verified_at": "2026-12-26"
+}

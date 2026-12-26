@@ -1,0 +1,19 @@
+{
+  "appid": 105400,
+  "title": "Fable III",
+  "status": "verified",
+  "modes": [
+    "Online Co-op",
+    "Campaign Co-op"
+  ],
+  "sdks": [
+    "GFWL"
+  ],
+  "exe_stems": [
+    "fable3"
+  ],
+  "notes": "Verified working (delisted on Steam; GFWL co-op).",
+  "report_count": 1,
+  "verified_by": "MaximumFreak",
+  "verified_at": "2026-12-26"
+}

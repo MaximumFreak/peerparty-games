@@ -1,0 +1,20 @@
+{
+  "appid": 310790,
+  "title": "Geometry Wars 3: Dimensions Evolved",
+  "status": "verified",
+  "modes": [
+    "Online Co-op",
+    "Online PvP"
+  ],
+  "sdks": [
+    "Steamworks",
+    "Demonware"
+  ],
+  "exe_stems": [
+    "gw3"
+  ],
+  "notes": "Verified working (32-bit Steam lobbies & Demonware matchmaking).",
+  "report_count": 1,
+  "verified_by": "MaximumFreak",
+  "verified_at": "2026-12-26"
+}

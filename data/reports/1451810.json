@@ -1,0 +1,15 @@
+{
+  "appid": 1451810,
+  "title": "LEGO 2K Drive",
+  "status": "incompatible",
+  "modes": [
+    "Online PvP",
+    "Online Co-op"
+  ],
+  "sdks": [],
+  "exe_stems": [],
+  "notes": "Confirmed not P2P \u2014 online play runs through 2K servers.",
+  "report_count": 1,
+  "verified_by": "MaximumFreak",
+  "verified_at": "2026-12-26"
+}

@@ -191,7 +191,8 @@ def save_json(path: Path, data: Any, indent: int | None = None) -> None:
     tmp.replace(path)
 
 
-def fetch_steam_catalog(tag_limits: list[tuple[int, int]], extra_appids: set[int]) -> dict[int, dict[str, Any]]:
+def fetch_steam_catalog(tag_queries: list[tuple[int, int, int]], reports: dict[int, dict[str, Any]]) -> dict[int, dict[str, Any]]:
+    extra_appids = set(reports.keys())
     """Fetch top multiplayer/co-op games from Steam IStoreQueryService."""
     games: dict[int, dict[str, Any]] = {}
 
@@ -234,7 +235,7 @@ def fetch_steam_catalog(tag_limits: list[tuple[int, int]], extra_appids: set[int
             },
         }
 
-    for tagid, limit in tag_limits:
+    for tagid, sort_id, limit in tag_queries:
         fetched = 0
         start = 0
         while fetched < limit:
@@ -243,7 +244,7 @@ def fetch_steam_catalog(tag_limits: list[tuple[int, int]], extra_appids: set[int
                 "query": {
                     "start": start,
                     "count": batch,
-                    "sort": 10,  # popularity / relevance
+                    "sort": sort_id,
                     "filters": {
                         "type_filters": {"include_games": True},
                         "tagids_must_match": [{"tagids": [tagid]}],
@@ -273,7 +274,7 @@ def fetch_steam_catalog(tag_limits: list[tuple[int, int]], extra_appids: set[int
             start += len(items)
             if len(items) < batch:
                 break
-            time.sleep(0.3)
+            time.sleep(0.15)
 
     # Ensure any community-reported appids are also fetched
     missing = sorted(a for a in extra_appids if a not in games)
@@ -298,11 +299,35 @@ def fetch_steam_catalog(tag_limits: list[tuple[int, int]], extra_appids: set[int
         except Exception as exc:
             print(f"[warn] Steam GetItems chunk failed: {exc}", file=sys.stderr)
 
+    # Synthesize entries for community-reported games that are delisted or not returned by Steam
+    for appid, rep in reports.items():
+        if appid not in games and rep.get("title"):
+            games[appid] = {
+                "appid": appid,
+                "title": str(rep["title"]).strip(),
+                "is_free": False,
+                "review_pct": None,
+                "review_count": 0,
+                "review_label": "",
+                "year": rep.get("year"),
+                "developers": [],
+                "publishers": [],
+                "player_cats": [CAT_MULTIPLAYER, CAT_COOP, CAT_ONLINE_COOP],
+                "controller": False,
+                "tagids": [],
+                "platforms": {"win": True, "linux": False},
+            }
+
     # Filter to games that actually have multiplayer/co-op/LAN categories (or are community-reported)
+    coop_lan_cats = {CAT_COOP, CAT_ONLINE_COOP, CAT_LAN_COOP, CAT_LAN_PVP}
     filtered = {}
     for appid, g in games.items():
         cats = set(g["player_cats"])
-        if appid in extra_appids or (cats & MP_CATS and g["review_count"] >= 100):
+        if appid in extra_appids:
+            filtered[appid] = g
+        elif (cats & coop_lan_cats) and g["review_count"] >= 20:
+            filtered[appid] = g
+        elif (cats & MP_CATS) and g["review_count"] >= 50:
             filtered[appid] = g
     return filtered
 
@@ -679,7 +704,7 @@ def classify_game(
 
 
 def write_readme(games: list[dict[str, Any]], stats: dict[str, int]) -> None:
-    verified = [g for g in games if g["status"] in ("verified", "tweaks")][:40]
+    verified = [g for g in games if g["status"] in ("verified", "tweaks")][:100]
     likely = [g for g in games if g["status"] == "likely" and g["review_count"] >= 500][:60]
     updated = dt.datetime.now(tz=dt.timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
 
@@ -733,8 +758,8 @@ def write_readme(games: list[dict[str, Any]], stats: dict[str, int]) -> None:
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--pcgw-batches", type=int, default=80, help="Max PCGamingWiki 15-title batches to fetch")
-    ap.add_argument("--exe-fetch", type=int, default=350, help="Max steamcmd.net exe lookups per run")
+    ap.add_argument("--pcgw-batches", type=int, default=150, help="Max PCGamingWiki 15-title batches to fetch")
+    ap.add_argument("--exe-fetch", type=int, default=500, help="Max steamcmd.net exe lookups per run")
     ap.add_argument("--skip-exe", action="store_true", help="Skip steamcmd.net exe lookups")
     args = ap.parse_args()
 
@@ -744,13 +769,24 @@ def main() -> None:
 
     print("2/6 Fetching Steam multiplayer & co-op catalog...")
     steam_games = fetch_steam_catalog(
-        tag_limits=[
-            (TAG_ONLINE_COOP, 700),
-            (TAG_CAMPAIGN_COOP, 300),
-            (TAG_MULTIPLAYER, 500),
-            (TAG_LOCAL_COOP, 200),
+        tag_queries=[
+            # Sort 10 = Relevance/Popularity, 30 = Most Played, 11 = Top Sellers
+            (TAG_ONLINE_COOP, 10, 2500),
+            (TAG_ONLINE_COOP, 30, 1500),
+            (TAG_ONLINE_COOP, 11, 1000),
+            (TAG_COOP, 10, 2500),
+            (TAG_COOP, 30, 1500),
+            (TAG_COOP, 11, 1000),
+            (TAG_CAMPAIGN_COOP, 10, 1000),
+            (TAG_CAMPAIGN_COOP, 30, 500),
+            (TAG_MULTIPLAYER, 10, 2000),
+            (TAG_MULTIPLAYER, 30, 1500),
+            (TAG_LOCAL_COOP, 10, 1000),
+            (TAG_LOCAL_MP, 10, 600),
+            (TAG_SPLIT_SCREEN, 10, 600),
+            (TAG_PVP, 30, 800),
         ],
-        extra_appids=set(reports.keys()),
+        reports=reports,
     )
     print(f"    Found {len(steam_games)} Steam multiplayer games")
 

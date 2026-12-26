@@ -1,0 +1,17 @@
+{
+  "appid": 1056960,
+  "title": "Wolfenstein: Youngblood",
+  "status": "verified",
+  "modes": [
+    "Online Co-op",
+    "Campaign Co-op"
+  ],
+  "sdks": [],
+  "exe_stems": [
+    "youngblood_x64vk"
+  ],
+  "notes": "Verified working.",
+  "report_count": 1,
+  "verified_by": "MaximumFreak",
+  "verified_at": "2026-12-26"
+}

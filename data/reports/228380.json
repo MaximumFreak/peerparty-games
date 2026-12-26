@@ -1,0 +1,20 @@
+{
+  "appid": 228380,
+  "title": "Wreckfest",
+  "status": "verified",
+  "modes": [
+    "Online PvP",
+    "LAN"
+  ],
+  "sdks": [
+    "GOG Galaxy"
+  ],
+  "exe_stems": [
+    "wreckfest_x64",
+    "wreckfest"
+  ],
+  "notes": "Verified working.",
+  "report_count": 1,
+  "verified_by": "MaximumFreak",
+  "verified_at": "2026-12-26"
+}

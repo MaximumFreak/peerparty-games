@@ -1,0 +1,21 @@
+{
+  "appid": 550,
+  "title": "Left 4 Dead 2",
+  "status": "verified",
+  "modes": [
+    "Online Co-op",
+    "Campaign Co-op",
+    "Online PvP",
+    "LAN"
+  ],
+  "sdks": [
+    "Steamworks"
+  ],
+  "exe_stems": [
+    "left4dead2"
+  ],
+  "notes": "Verified working (split-screen & co-op).",
+  "report_count": 1,
+  "verified_by": "MaximumFreak",
+  "verified_at": "2026-12-26"
+}

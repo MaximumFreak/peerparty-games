@@ -1,0 +1,19 @@
+{
+  "appid": 629860,
+  "title": "Spelunker Party!",
+  "status": "verified",
+  "modes": [
+    "Online Co-op",
+    "Campaign Co-op"
+  ],
+  "sdks": [
+    "Steamworks"
+  ],
+  "exe_stems": [
+    "spelunker party"
+  ],
+  "notes": "Verified working (32-bit Steamworks lobbies & P2P, split-screen tested).",
+  "report_count": 1,
+  "verified_by": "MaximumFreak",
+  "verified_at": "2026-12-26"
+}

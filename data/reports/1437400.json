@@ -1,0 +1,19 @@
+{
+  "appid": 1437400,
+  "title": "Salt and Sacrifice",
+  "status": "verified",
+  "modes": [
+    "Online Co-op",
+    "Campaign Co-op"
+  ],
+  "sdks": [
+    "PlayFab"
+  ],
+  "exe_stems": [
+    "projectmage"
+  ],
+  "notes": "Verified working (PlayFab Party sign-in, matchmaking, co-op board in Pardoner's Vale).",
+  "report_count": 1,
+  "verified_by": "MaximumFreak",
+  "verified_at": "2026-12-26"
+}

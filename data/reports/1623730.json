@@ -1,0 +1,17 @@
+{
+  "appid": 1623730,
+  "title": "Palworld",
+  "status": "verified",
+  "modes": [
+    "Online Co-op"
+  ],
+  "sdks": [],
+  "exe_stems": [
+    "palworld-wingdk-shipping",
+    "palworld-win64-shipping"
+  ],
+  "notes": "Verified working.",
+  "report_count": 1,
+  "verified_by": "MaximumFreak",
+  "verified_at": "2026-12-26"
+}

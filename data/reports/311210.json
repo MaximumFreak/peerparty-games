@@ -1,0 +1,22 @@
+{
+  "appid": 311210,
+  "title": "Call of Duty: Black Ops III",
+  "status": "verified",
+  "modes": [
+    "Online Co-op",
+    "Campaign Co-op",
+    "Online PvP",
+    "LAN"
+  ],
+  "sdks": [
+    "Steamworks",
+    "Demonware"
+  ],
+  "exe_stems": [
+    "blackops3"
+  ],
+  "notes": "Verified working.",
+  "report_count": 1,
+  "verified_by": "MaximumFreak",
+  "verified_at": "2026-12-26"
+}

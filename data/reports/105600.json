@@ -1,0 +1,19 @@
+{
+  "appid": 105600,
+  "title": "Terraria",
+  "status": "verified",
+  "modes": [
+    "Online Co-op",
+    "LAN"
+  ],
+  "sdks": [
+    "Steamworks"
+  ],
+  "exe_stems": [
+    "terraria"
+  ],
+  "notes": "Verified working (split-screen & LAN/online host & join).",
+  "report_count": 1,
+  "verified_by": "MaximumFreak",
+  "verified_at": "2026-12-26"
+}

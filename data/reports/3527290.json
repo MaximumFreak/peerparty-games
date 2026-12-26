@@ -1,0 +1,21 @@
+{
+  "appid": 3527290,
+  "title": "PEAK",
+  "status": "verified",
+  "modes": [
+    "Online Co-op"
+  ],
+  "sdks": [
+    "Photon",
+    "Epic Online Services",
+    "Unity Gaming Services",
+    "Steamworks"
+  ],
+  "exe_stems": [
+    "peak"
+  ],
+  "notes": "Verified working (split-screen & online co-op).",
+  "report_count": 1,
+  "verified_by": "MaximumFreak",
+  "verified_at": "2026-12-26"
+}

@@ -1,0 +1,18 @@
+{
+  "appid": 3161310,
+  "title": "Hela: of Mice & Magic",
+  "status": "verified",
+  "modes": [
+    "Online Co-op",
+    "Campaign Co-op"
+  ],
+  "sdks": [],
+  "exe_stems": [
+    "hela",
+    "hela-wingdk-shipping"
+  ],
+  "notes": "Verified working (split-screen & co-op).",
+  "report_count": 1,
+  "verified_by": "MaximumFreak",
+  "verified_at": "2026-12-26"
+}

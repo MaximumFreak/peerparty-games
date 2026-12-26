@@ -1,0 +1,20 @@
+{
+  "appid": 548430,
+  "title": "Deep Rock Galactic",
+  "status": "verified",
+  "modes": [
+    "Online Co-op"
+  ],
+  "sdks": [
+    "PlayFab",
+    "Steamworks"
+  ],
+  "exe_stems": [
+    "fsd-wingdk-shipping",
+    "fsd-win64-shipping"
+  ],
+  "notes": "Verified working (tested on Xbox app with PlayFab Party; Steam version uses Steamworks).",
+  "report_count": 1,
+  "verified_by": "MaximumFreak",
+  "verified_at": "2026-12-26"
+}

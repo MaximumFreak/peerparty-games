@@ -1,0 +1,17 @@
+{
+  "appid": 269770,
+  "title": "Secrets of Grindea",
+  "status": "verified",
+  "modes": [
+    "Online Co-op",
+    "Campaign Co-op"
+  ],
+  "sdks": [],
+  "exe_stems": [
+    "secrets of grindea"
+  ],
+  "notes": "Verified working (split-screen & co-op).",
+  "report_count": 1,
+  "verified_by": "MaximumFreak",
+  "verified_at": "2026-12-26"
+}

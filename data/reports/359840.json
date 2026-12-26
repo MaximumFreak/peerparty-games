@@ -1,0 +1,19 @@
+{
+  "appid": 359840,
+  "title": "Shift Happens",
+  "status": "verified",
+  "modes": [
+    "Online Co-op",
+    "Campaign Co-op"
+  ],
+  "sdks": [
+    "Steamworks"
+  ],
+  "exe_stems": [
+    "shift happens"
+  ],
+  "notes": "Verified working (split-screen & co-op).",
+  "report_count": 1,
+  "verified_by": "MaximumFreak",
+  "verified_at": "2026-12-26"
+}

@@ -1,0 +1,18 @@
+{
+  "appid": 2871520,
+  "title": "Deep Dish Dungeon",
+  "status": "verified",
+  "modes": [
+    "Online Co-op"
+  ],
+  "sdks": [
+    "Unity Gaming Services"
+  ],
+  "exe_stems": [
+    "deep dish dungeon"
+  ],
+  "notes": "Verified working (UGS Lobby & UDP Relay, Vivox proximity voice, split-screen tested).",
+  "report_count": 1,
+  "verified_by": "MaximumFreak",
+  "verified_at": "2026-12-26"
+}

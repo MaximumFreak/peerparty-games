@@ -18,7 +18,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: Rebuild catalog
-        run: python3 scripts/build_catalog.py --pcgw-batches 80 --exe-fetch 350
+        run: python3 scripts/build_catalog.py --pcgw-batches 100 --exe-fetch 500
       - name: Commit updated catalog
         run: |
           git config user.name "github-actions[bot]"

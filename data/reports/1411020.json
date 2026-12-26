@@ -1,0 +1,19 @@
+{
+  "appid": 1411020,
+  "title": "Perennial Order",
+  "status": "verified",
+  "modes": [
+    "Online Co-op",
+    "Campaign Co-op"
+  ],
+  "sdks": [
+    "Photon"
+  ],
+  "exe_stems": [
+    "perennial order"
+  ],
+  "notes": "Verified working (Photon Fusion Shared / LAN modes).",
+  "report_count": 1,
+  "verified_by": "MaximumFreak",
+  "verified_at": "2026-12-26"
+}

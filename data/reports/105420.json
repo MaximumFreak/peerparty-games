@@ -1,0 +1,17 @@
+{
+  "appid": 105420,
+  "title": "Ms. Splosion Man",
+  "status": "verified",
+  "modes": [
+    "Online Co-op"
+  ],
+  "sdks": [],
+  "exe_stems": [
+    "msm",
+    "mssplosionman"
+  ],
+  "notes": "Verified working.",
+  "report_count": 1,
+  "verified_by": "MaximumFreak",
+  "verified_at": "2026-12-26"
+}

@@ -1,0 +1,20 @@
+{
+  "appid": 934700,
+  "title": "Dead Island 2",
+  "status": "verified",
+  "modes": [
+    "Online Co-op",
+    "Campaign Co-op"
+  ],
+  "sdks": [
+    "Epic Online Services",
+    "Xbox Live"
+  ],
+  "exe_stems": [
+    "deadisland"
+  ],
+  "notes": "Verified working (EOS via Unreal & XSAPI; tested on Xbox app).",
+  "report_count": 1,
+  "verified_by": "MaximumFreak",
+  "verified_at": "2026-12-26"
+}

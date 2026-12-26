@@ -1,0 +1,16 @@
+{
+  "appid": 1242980,
+  "title": "KeyWe",
+  "status": "verified",
+  "modes": [
+    "Online Co-op"
+  ],
+  "sdks": [],
+  "exe_stems": [
+    "keywe"
+  ],
+  "notes": "Verified working (split-screen & co-op).",
+  "report_count": 1,
+  "verified_by": "MaximumFreak",
+  "verified_at": "2026-12-26"
+}

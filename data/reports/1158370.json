@@ -1,0 +1,19 @@
+{
+  "appid": 1158370,
+  "title": "Aragami 2",
+  "status": "verified",
+  "modes": [
+    "Online Co-op",
+    "Campaign Co-op"
+  ],
+  "sdks": [
+    "GOG Galaxy"
+  ],
+  "exe_stems": [
+    "aragami2"
+  ],
+  "notes": "Verified working (split-screen & co-op).",
+  "report_count": 1,
+  "verified_by": "MaximumFreak",
+  "verified_at": "2026-12-26"
+}

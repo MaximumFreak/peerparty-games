@@ -1,0 +1,19 @@
+{
+  "appid": 1250,
+  "title": "Killing Floor",
+  "status": "verified",
+  "modes": [
+    "Online Co-op",
+    "LAN"
+  ],
+  "sdks": [
+    "Steamworks"
+  ],
+  "exe_stems": [
+    "killingfloor"
+  ],
+  "notes": "Verified working (split-screen & co-op).",
+  "report_count": 1,
+  "verified_by": "MaximumFreak",
+  "verified_at": "2026-12-26"
+}
